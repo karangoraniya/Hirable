@@ -32,6 +32,8 @@ export function mockClient(opts: {
   chainId?: number;
   /** names whose resolver doesn't support data() */
   noDataProfile?: string[];
+  /** names whose (legacy) resolver reverts with empty data on data() */
+  legacyResolver?: string[];
 }) {
   const byNode = new Map(Object.entries(opts.names).map(([n, r]) => [namehash(n), { name: n, r }]));
   const revert = (data: Hex) => {
@@ -63,6 +65,8 @@ export function mockClient(opts: {
       if (inner.functionName === "text") {
         result = encodeFunctionResult({ abi: resolverAbi, functionName: "text", result: r.text?.[inner.args[1]] ?? "" });
       } else if (inner.functionName === "data") {
+        if (opts.legacyResolver?.includes(name))
+          revert(encodeErrorResult({ abi: universalResolverAbi, errorName: "ResolverError", args: ["0x"] }));
         if (opts.noDataProfile?.includes(name))
           revert(encodeErrorResult({ abi: universalResolverAbi, errorName: "UnsupportedResolverProfile", args: ["0x12345678"] }));
         result = encodeFunctionResult({ abi: resolverAbi, functionName: "data", result: r.data?.[inner.args[1]] ?? "0x" });

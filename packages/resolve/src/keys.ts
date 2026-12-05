@@ -23,6 +23,8 @@ export const accountProofKey = (chainId: number | bigint, account: Address) =>
 /** Hirable's own text records (not part of any ENSIP). */
 export const HIRABLE_PARENT_KEY = "hirable.parent";
 export const HIRABLE_GENERATION_KEY = "hirable.generation";
+/** On the fleet root: comma-separated labels of live agents (maintained by the operator / epoch loop). */
+export const HIRABLE_AGENTS_KEY = "hirable.agents";
 
 /** A registry, as a chain id and contract address, or already ERC-7930 encoded. */
 export type RegistryRef = Hex | { chainId: number; address: Address };

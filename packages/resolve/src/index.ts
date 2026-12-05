@@ -11,6 +11,7 @@ export * from "./ensip25.ts";
 export * from "./ensip28.ts";
 export * from "./ensip31.ts";
 export * from "./agent.ts";
+export { isAddressEqualSafe } from "./util.ts";
 export { EnsReadError, dnsEncode, findResolver, normalizeName, readAddr, readData, readText, resolverAbi, universalResolverAbi } from "./ur.ts";
 export type { ReadFailure, ResolveOptions } from "./ur.ts";
 

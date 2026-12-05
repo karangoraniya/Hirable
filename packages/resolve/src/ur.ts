@@ -85,7 +85,15 @@ function classify(err: unknown): EnsReadError {
     if (name === "ResolverNotFound") return new EnsReadError({ kind: "no-resolver" });
     if (name === "UnsupportedResolverProfile") return new EnsReadError({ kind: "unsupported-profile" });
     if (name === "ResolverNotContract") return new EnsReadError({ kind: "no-resolver" });
-    if (name === "ResolverError") return new EnsReadError({ kind: "resolver-error", message: "resolver reverted" });
+    if (name === "ResolverError") {
+      // Legacy resolvers revert with no data for functions they don't implement
+      // (e.g. ENSIP-24 data() on an ENSv1 public resolver), which is the same
+      // as an unsupported profile.
+      const errorData = revert?.data?.args?.[0];
+      return errorData === "0x"
+        ? new EnsReadError({ kind: "unsupported-profile" })
+        : new EnsReadError({ kind: "resolver-error", message: `resolver reverted (${String(errorData).slice(0, 18)}…)` });
+    }
     if (revert) return new EnsReadError({ kind: "resolver-error", message: revert.shortMessage });
     return new EnsReadError({ kind: "rpc-error", message: err.shortMessage });
   }

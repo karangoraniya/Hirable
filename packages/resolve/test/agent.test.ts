@@ -125,6 +125,12 @@ describe("payments (ENSIP-31 + ENSIP-9)", () => {
     const r = createAgentResolver(await fixture({ data: { "payment-preference": `${good}0001` as Hex } }), { universalResolver: UR });
     expect((await r.getPaymentPrefs(NAME)).status).toBe("invalid");
   });
+  it("treats a legacy resolver's empty revert on data() as absent (ENSv1 names)", async () => {
+    const c = mockClient({ names: { [NAME]: { text: {} } }, legacyResolver: [NAME] });
+    const r = createAgentResolver(c, { universalResolver: UR });
+    expect((await r.getPaymentPrefs(NAME)).status).toBe("absent");
+    expect((await r.getOwnedAccounts(NAME)).accounts).toEqual([]);
+  });
   it("treats an unsupported data profile as absent", async () => {
     const c = mockClient({ names: { [NAME]: { text: {} } }, noDataProfile: [NAME] });
     expect((await createAgentResolver(c, { universalResolver: UR }).getPaymentPrefs(NAME)).status).toBe("absent");
