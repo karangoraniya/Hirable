@@ -15,6 +15,7 @@ import { namehash, toCoinType } from "viem/ens";
 import {
   ACCOUNTS_CHAINS_KEY,
   AGENT_CONTEXT_KEY,
+  HIRABLE_AGENTS_KEY,
   HIRABLE_GENERATION_KEY,
   HIRABLE_PARENT_KEY,
   PAYMENT_PREFERENCE_KEY,
@@ -129,6 +130,15 @@ async function main() {
     changed.forEach((c) => log.info(`• ${c}`));
     await send(ctx, `multicall ${calls.length} record(s)`, { address: st.resolver, abi: permissionedResolverAbi, functionName: "multicall", args: [calls] });
   }
+
+  // Fleet index on the root, so readers can list agents without hard-coding them.
+  log.step(`${cfg.rootName} fleet index`);
+  const rootResolver = state.root?.resolver;
+  if (!rootResolver) throw new Error("no root resolver: run register-root.ts first");
+  const fleet = AGENT_SEEDS.map((s) => s.label).join(",");
+  const curFleet = await readText(client, cfg.rootName, HIRABLE_AGENTS_KEY, ur).then((r) => r.value).catch(() => "");
+  if (curFleet === fleet) log.skip(`${HIRABLE_AGENTS_KEY} = ${fleet}`);
+  else await send(ctx, `${HIRABLE_AGENTS_KEY} = ${fleet}`, { address: rootResolver, abi: permissionedResolverAbi, functionName: "setText", args: [dnsEncode(cfg.rootName), HIRABLE_AGENTS_KEY, fleet] });
 }
 
 if (import.meta.main) {
