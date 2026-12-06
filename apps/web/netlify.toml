@@ -1,9 +1,16 @@
-# Netlify site config for the web app (monorepo).
-# In the Netlify UI: Base directory = (empty / repo root), Package directory = apps/web.
-# Paths below are relative to the base directory (the repo root).
+# Netlify site config. In the Netlify UI set Base directory = apps/web
+# (Package directory empty) and leave build command / publish directory empty:
+# this file sets them. Paths are relative to apps/web.
 [build]
-  command = "bun run --filter @hirable/web build"
-  publish = "apps/web/.next"
+  command = "bun run build"
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
+  # bun.lock is lockfile v2 (bun 1.4); Netlify's default bun is older.
+  BUN_VERSION = "1.4.2"
+  # These are public config values (chain ids, explorer URL, contract
+  # addresses, the root name). Chain ids and explorer URLs also occur in
+  # viem's chain list, so Netlify's secrets scan matches them. RPC_URL may
+  # carry an API key and stays scanned.
+  SECRETS_SCAN_OMIT_KEYS = "CHAIN_ID,ERC8004_CHAIN_ID,EXPLORER_URL,ROOT_NAME,ENS_UNIVERSAL_RESOLVER,ERC8004_IDENTITY_REGISTRY"
