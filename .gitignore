@@ -46,3 +46,6 @@ keystore/
 
 # Local Netlify folder
 .netlify
+
+# Office lock files (open decks)
+~$*
