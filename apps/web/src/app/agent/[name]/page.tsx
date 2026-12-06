@@ -5,6 +5,7 @@ import { ExtLink, Mono, Notice, Pill, Row, Skeleton, short } from "@/components/
 import { getAgent, getCtx } from "@/lib/server";
 import { EnsReadError, type AgentProfile } from "@/lib/resolve";
 import { Payments, RawRecords, Verification } from "./sections";
+import { HirePanel } from "./HirePanel";
 
 export default function AgentPage({ params }: PageProps<"/agent/[name]">) {
   return (
@@ -102,6 +103,9 @@ async function Agent({ params }: { params: PageProps<"/agent/[name]">["params"] 
         </section>
       )}
 
+      {p.status === "agent" && p.endpoints.mcp && (
+        <HirePanel name={p.name} label={p.name.split(".")[0]!} explorer={explorer} />
+      )}
       {p.status === "agent" && (
         <Suspense fallback={<Skeleton title="ERC-8004 verification" />}>
           <Verification name={p.name} claims={claims} />
