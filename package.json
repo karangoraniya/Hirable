@@ -1,35 +1,20 @@
 {
   "name": "hirable",
-  "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
-  },
+  "type": "module",
   "packageManager": "bun@1.4.2",
-  "ignoreScripts": [
-    "sharp",
-    "unrs-resolver"
-  ],
-  "trustedDependencies": [
-    "sharp",
-    "unrs-resolver"
-  ]
+  "workspaces": ["apps/*", "packages/*", "scripts"],
+  "scripts": {
+    "dev": "bun --filter @hirable/web dev",
+    "build": "bun --filter @hirable/web build",
+    "test": "bun --filter '@hirable/*' test",
+    "typecheck": "bun --filter '*' typecheck",
+    "register-root": "bun run scripts/register-root.ts",
+    "register-root:mainnet": "bun run scripts/register-root-mainnet.ts",
+    "create-agents": "bun run scripts/create-agents.ts",
+    "register-8004": "bun run scripts/register-8004.ts",
+    "write-records": "bun run scripts/write-records.ts",
+    "check": "bun run scripts/check.ts"
+  },
+  "trustedDependencies": ["sharp", "unrs-resolver"]
 }

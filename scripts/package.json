@@ -1,0 +1,12 @@
+{
+  "name": "@hirable/scripts",
+  "private": true,
+  "type": "module",
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": {
+    "@hirable/contracts-config": "workspace:*",
+    "@hirable/resolve": "workspace:*",
+    "viem": "^2.58.10"
+  },
+  "devDependencies": { "@types/bun": "^1.4.5", "typescript": "^5" }
+}
