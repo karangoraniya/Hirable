@@ -43,3 +43,6 @@ next-env.d.ts
 
 # hirable: local agent keys and onchain state — never commit
 keystore/
+
+# Local Netlify folder
+.netlify

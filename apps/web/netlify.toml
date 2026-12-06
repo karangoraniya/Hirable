@@ -1,0 +1,9 @@
+# Netlify site config for the web app (monorepo).
+# In the Netlify UI: Base directory = (empty / repo root), Package directory = apps/web.
+# Paths below are relative to the base directory (the repo root).
+[build]
+  command = "bun run --filter @hirable/web build"
+  publish = "apps/web/.next"
+
+[build.environment]
+  NODE_VERSION = "22"
