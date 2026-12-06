@@ -59,8 +59,8 @@ bun --filter @hirable/resolve test:live   # live Sepolia test, needs HIRABLE_LIV
 ```
 
 **Deploy to Netlify.** Config is in `apps/web/netlify.toml`.
-1. Import the repo on Netlify. Leave **Base directory** empty (repo root) and set **Package directory** = `apps/web`.
-2. Set these env vars: `CHAIN_ID`, `RPC_URL`, `EXPLORER_URL`, `ENS_UNIVERSAL_RESOLVER`, `ERC8004_IDENTITY_REGISTRY`, `ERC8004_CHAIN_ID`, `ROOT_NAME`.
+1. Import the repo on Netlify. Set **Base directory** = `apps/web` and leave the package directory, build command and publish directory empty: `netlify.toml` sets them and pins bun 1.4.2 (needed for the v2 `bun.lock`).
+2. Set **only** these env vars: `CHAIN_ID`, `RPC_URL`, `EXPLORER_URL`, `ENS_UNIVERSAL_RESOLVER`, `ERC8004_IDENTITY_REGISTRY`, `ERC8004_CHAIN_ID`, `ROOT_NAME`.
 
 The web app needs no secrets: never set `OPERATOR_PRIVATE_KEY` or `KEYSTORE_PASSWORD` on the host.
 
