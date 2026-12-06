@@ -83,6 +83,8 @@ The web app needs no secrets: never set `OPERATOR_PRIVATE_KEY` or `KEYSTORE_PASS
    - **Verified on ERC-8004** appears, with the registry address, the agentId (linked to the NFT), and both directions of the check.
    - **Payments** shows USDC on Base Sepolia as preferred, the payee address, and its ENSIP-28 consent with its expiry.
    - **Raw records** shows every text, data and addr record exactly as resolved.
+   - **Hire this agent**: press **Hire**. Hirable reads the MCP endpoint from ENS, shows the payment quote (0.05 USDC on Base Sepolia to the verified payee) and the agent's audit findings.
+   - Test an agent directly: `curl -X POST <site>/api/agents/audit/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`
 3. Try the error states:
    - an unregistered name → *not found*;
    - `vitalik.eth` → *no agent records*;
@@ -92,5 +94,10 @@ The web app needs no secrets: never set `OPERATOR_PRIVATE_KEY` or `KEYSTORE_PASS
 
 - [x] Phase 1 scripts, run on Sepolia (`check` passes)
 - [x] Phase 2 `@hirable/resolve` and web profile
-- [ ] Phase 3: MCP agents behind x402, and a "Hire" button
+- [x] Phase 3 (core): MCP agents and a working **Hire** button
+  - Each agent is an MCP server (`initialize`, `tools/list`, `tools/call`) at `/api/agents/<label>/mcp`.
+  - **Hire** reads `agent-endpoint[mcp]` from ENS, calls the agent over MCP and shows the result.
+  - It also shows the x402 payment quote built only from ENS: price from `agent-context`, asset and chain from ENSIP-31, payee from `addr(chain)`, checked against ENSIP-28.
+  - The agents are deterministic: a pattern-based Solidity audit, an extractive summary, and an English → Spanish/French word list.
+- [ ] Next: on-chain x402 settlement before `tools/call`
 - [ ] Phase 4: fleet epoch loop and Enhanced Access Control delegation
