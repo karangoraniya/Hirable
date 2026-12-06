@@ -1,0 +1,52 @@
+{
+  "name": "@hirable/resolve",
+  "version": "0.1.0",
+  "description": "Resolve, verify and inspect AI agents by ENS name (ENSIP-25/26/28/31, ERC-7930, ERC-8004).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "ens",
+    "ensv2",
+    "ai-agents",
+    "erc-8004",
+    "ensip-25",
+    "ensip-26",
+    "x402",
+    "viem"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "HIRABLE_LIVE=1 vitest run test/live.test.ts"
+  },
+  "peerDependencies": {
+    "viem": "^2.58.0"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "viem": "^2.58.10",
+    "vitest": "^5.1.2",
+    "@types/node": "^20"
+  }
+}
