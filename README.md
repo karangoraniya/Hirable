@@ -58,11 +58,22 @@ bun run dev                 # http://localhost:3000
 bun --filter @hirable/resolve test:live   # live Sepolia test, needs HIRABLE_LIVE=1 and the .env values
 ```
 
-**Deploy to Vercel.**
-1. Import the repo and set **Root Directory** = `apps/web`. Vercel detects bun from `bun.lock`.
+**Deploy to Netlify.** Config is in `apps/web/netlify.toml`.
+1. Import the repo on Netlify. Leave **Base directory** empty (repo root) and set **Package directory** = `apps/web`.
 2. Set these env vars: `CHAIN_ID`, `RPC_URL`, `EXPLORER_URL`, `ENS_UNIVERSAL_RESOLVER`, `ERC8004_IDENTITY_REGISTRY`, `ERC8004_CHAIN_ID`, `ROOT_NAME`.
 
-The web app needs no secrets.
+The web app needs no secrets: never set `OPERATOR_PRIVATE_KEY` or `KEYSTORE_PASSWORD` on the host.
+
+## Live on Sepolia
+
+| Name | ERC-8004 agentId |
+|---|---|
+| `hirable.eth` | root; `hirable.agents` lists the fleet |
+| `audit.hirable.eth` | 12080 |
+| `translate.hirable.eth` | 12081 |
+| `summarize.hirable.eth` | 12082 |
+
+`bun run check` passes every column for all three agents.
 
 ## Demo flow
 
@@ -79,7 +90,7 @@ The web app needs no secrets.
 
 ## Status
 
-- [x] Phase 1 scripts (dry-run validated against live Sepolia)
+- [x] Phase 1 scripts, run on Sepolia (`check` passes)
 - [x] Phase 2 `@hirable/resolve` and web profile
 - [ ] Phase 3: MCP agents behind x402, and a "Hire" button
 - [ ] Phase 4: fleet epoch loop and Enhanced Access Control delegation

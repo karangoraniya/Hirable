@@ -64,7 +64,7 @@ All scripts are idempotent: they read state first and skip what is already done.
   - Also on the page: a raw records panel and Etherscan links.
   - Error states: not found, no agent records, verification failed (with the reason).
   - `dynamic = "force-dynamic"`, so nothing is cached.
-- Make it Vercel-ready. Write the README with setup steps and the demo flow.
+- Make it deployable (Netlify; Vercel was over its limit). Write the README with setup steps and the demo flow.
 
 ## Inputs needed from you before Step 3 runs on-chain
 - `SEPOLIA_RPC_URL`: Alchemy, Infura or similar. The public endpoint works but is rate-limited.
