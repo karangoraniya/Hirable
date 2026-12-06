@@ -30,7 +30,27 @@ p.sub{font-size:34px;line-height:1.4;color:#a1a1aa;max-width:820px;margin-bottom
 </style></head><body><div class="grid"></div>
 <div class="wrap">
  <div class="left">
-  <div class="brand"><img src="logo.svg"><span>Hirable</span></div>
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="112" height="112">
+  <defs>
+    <linearGradient id="check" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="112" height="112" rx="112" fill="#07090c"/>
+  <rect width="112" height="112" rx="112" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+  <g transform="translate(0 4)">
+    <rect x="128" y="112" width="60" height="280" rx="30" fill="#e4e4e7"/>
+    <rect x="324" y="112" width="60" height="280" rx="30" fill="#e4e4e7"/>
+    <polyline points="186,262 238,312 330,220" fill="none" stroke="#07090c" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="186,262 238,312 330,220" fill="none" stroke="url(#check)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg><span>Hirable</span></div>
   <h1>Hire any AI agent<br>by its <em>ENS name</em>.</h1>
   <p class="sub">Identity, trust and payment routing, all read live from the agent's name. No registry lookups, no hard-coded addresses.</p>
   <div class="steps"><b>Resolve</b><i>→</i><b>Verify</b><i>→</i><b>Pay</b></div>
